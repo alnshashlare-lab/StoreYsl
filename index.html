@@ -55,6 +55,20 @@
         </div>
     </div>
 
-    <script src="js/ysl.js"></script>
+    <script>
+        document.getElementById("loginForm").addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+
+            if (!email || password.length < 6) {
+                return;
+            }
+
+            sessionStorage.setItem("yslUserEmail", email);
+            window.location.href = "buy_ysl.html";
+        });
+    </script>
 </body>
 </html>
