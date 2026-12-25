@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/buy_ysl.css">
+</head>
+<body>
+    <nav class="listhead">
+        <ul class="list1">
+            <li><a href="buy_ysl.html">Perfume</a></li>
+            <li><a href="glass_ysl.html">Glass</a></li>
+            <li><a href="bag_ysl.html">Bags</a></li>
+            <li><a href="#">Shopping cart</a></li>
+        </ul>
+    </nav>
+
+    <div class="pict">
+        <img id="perfumeImg" src="assets/images/products/perfumes/perfume-women-1.jpg" alt="" style="width: 400px; height:350px; margin-top: 40px;">
+
+        <div class="arrows">
+            <button id="prevBtn" class="arrow-btn" >←</button>
+            <button id="nextBtn" class="arrow-btn">→</button>
+        </div>
+
+        <button class="btn_buy" style="margin-top: 0px; padding: 15px; width: 150px; background-color: #b8925ab3; color: white;">Buy Now</button>
+    </div>
+
+    <script>
+        const img = document.getElementById("perfumeImg");
+        const prevBtn = document.getElementById("prevBtn");
+        const nextBtn = document.getElementById("nextBtn");
+
+        const images = [
+            "assets/images/products/perfumes/perfume-women-1.jpg",
+            "assets/images/products/perfumes/perfume-women-2.jpg",
+            "assets/images/products/perfumes/perfume-men-1.jpg"
+        ];
+        let currentIndex = 0;
+
+        function changeImage(index) {
+            if (index >= 0 && index < images.length) {
+                currentIndex = index;
+                img.src = images[currentIndex];
+            }
+        }
+
+        nextBtn.addEventListener("click", () => {
+            let nextIndex = currentIndex + 1;
+            if (nextIndex >= images.length) nextIndex = 0;
+            changeImage(nextIndex);
+        });
+
+        prevBtn.addEventListener("click", () => {
+            let prevIndex = currentIndex - 1;
+            if (prevIndex < 0) prevIndex = images.length - 1;
+            changeImage(prevIndex);
+        });
+    </script>
+</body>
+</html>
